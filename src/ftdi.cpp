@@ -147,6 +147,17 @@ void ftdi_deinit(struct ftdi_context* ftdi)
     }
 }
 
+int ftdi_usb_open(struct ftdi_context *ftdi, int vendor, int product)
+{
+    return ftdi_usb_open_desc(ftdi, vendor, product, NULL, NULL);
+}
+
+int ftdi_usb_open_desc(struct ftdi_context *ftdi, int vendor, int product,
+                       const char* description, const char* serial)
+{
+    return ftdi_usb_open_desc_index(ftdi,vendor,product,description,serial,0);
+}
+
 int ftdi_usb_open_desc_index(struct ftdi_context* ftdi, int vendor, int product,
     const char* description, const char* serial, unsigned int index)
 {
